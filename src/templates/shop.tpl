@@ -52,7 +52,7 @@ Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
 					<div class="card-header">Help</div>
 					<div class="card-body">
 						<ul>
-							<li>Just because an gift has a web link, it doesn't mean you have to buy it there (unless the comment says so)</li>
+							<li>Just because a gift has a web link, it doesn't mean you have to buy it there (unless the comment says so)</li>
               <li>Sort list: Click a column heading (Name, Ranking, ...)</li>
               <li>Clicking <img src="images/credit-card-3-light.png" alt="Buy" /> does not actually buy the gift. Go to the link <img src="images/link-light.png" alt="Link" /> to actually purchase</li>
               <li>Click gift Name to view more information about gift</li>

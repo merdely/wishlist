@@ -100,8 +100,8 @@ Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
 							<ul>
 								<li>You can click the column headers to sort by that attribute.</li>
 								<li>List each gift seperately on your list - do not combine gifts. (i.e. list each book of a 4-part series separately.)</li>
-								<li>Once you've bought or decided not to buy an gift, remember to return to the recipient's gift lists and mark it accordingly.</li>
-								<li>If someone purchases an gift on your list, click <img class="theme-image" data-light-src="images/return-light.png" data-dark-src="images/return-dark.png" src="images/return-dark.png" /> to mark it as received.</li>
+								<li>Once you've bought or decided not to buy a gift, remember to return to the recipient's gift lists and mark it accordingly.</li>
+								<li>If someone purchases a gift on your list, click <img class="theme-image" data-light-src="images/return-light.png" data-dark-src="images/return-dark.png" src="images/return-dark.png" /> to mark it as received.</li>
 							</ul>
 						</div> <!-- card body -->
 					</div> <!-- card -->
@@ -110,7 +110,7 @@ Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
 					<div class="card h-100">
 						<div class="card-header">My Shopping List Help</div>
 						<div class="card-body">
-							<p>This is a list of all gifts you have <strong>reserved</strong>.  Once you've bought or decided not to buy an gift, remember to return to the recipient's gift lists and mark it accordingly.</p>
+							<p>This is a list of all gifts you have <strong>reserved</strong>.  Once you've bought or decided not to buy a gift, remember to return to the recipient's gift lists and mark it accordingly.</p>
 						</div> <!-- card body -->
 					</div> <!-- card -->
 				</div> <!-- col -->
@@ -120,7 +120,7 @@ Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
 						<div class="card-body">
 							<ul>
 								<li>You can click the column headers to sort by that attribute.</li>
-								<li>Once you've bought or decided not to buy an gift, remember to return to the recipient's gift lists and mark it accordingly.</li>
+								<li>Once you've bought or decided not to buy a gift, remember to return to the recipient's gift lists and mark it accordingly.</li>
 								<li><strong>Please login to the Gift Registry site to get the most recent version of this list.</strong></li>
 								<li>For better printing results, please change your print orientation to "Landscape" mode.</li>
 							</ul>
@@ -135,7 +135,7 @@ Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
 							{if $isadmin}
 							<p><strong>System events</strong> are events which belong to no one -- like Christmas -- and will appear on everyone's display.</p>
 							{/if}
-							<p>Marking an gift as <strong>Recurring yearly</strong> will cause them to show up year after year.</p>
+							<p>Marking a gift as <strong>Recurring yearly</strong> will cause them to show up year after year.</p>
 						</div> <!-- card body -->
 					</div> <!-- card -->
 				</div> <!-- col -->
