@@ -226,7 +226,7 @@ Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
 																{/if}
 																<div class="row row-cols-2 mb-2 g-3 align-items-center">
 																	<div class="col-4">
-																		<label class="col-form-label" for="url">URL</label>
+																		<label class="col-form-label" for="url">Link</label>
 																	</div>
 																	<div class="col">
 																		<input id="url" name="url" type="text" inputmode="url" autocapitalize="off" spellcheck="false" value="{$row.url|escape:'htmlall'}" class="form-control{if isset($url_error)} is-invalid{/if}" maxlength="255">
@@ -276,7 +276,7 @@ Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
 															<div class="modal-footer d-flex justify-content-between">
 																<span>{if isset($row.created)}Added: {$row.created|date_format:"%F"}{/if}</span>
 																<div>
-																	{if $row.url != ''}<a role="button" class="btn btn-secondary" href="{$row.url}" target="_blank" title="{$row.url}"><img alt="Visit URL" title="Visit URL" src="images/link-dark.png" border="0" /></a>{/if}
+																	{if $row.url != ''}<a role="button" class="btn btn-secondary" href="{$row.url}" target="_blank" title="{$row.url}"><img alt="Visit Link" title="Visit Link" src="images/link-dark.png" border="0" /></a>{/if}
 																	{if isset($row.image_filename)}<a role="button" class="btn btn-secondary" href="{$opt.image_subdir}/{$row.image_filename}" title="{$row.name|escape:'htmlall'}" data-lightbox="image-1"><img alt="View Image" title="View Image" src="images/image-dark.png" border="0" /></a>{/if}
 																	<a role="button" class="btn btn-secondary" href="receive.php?itemid={$row.itemid}" ><img alt="Mark Gift Received" src="images/return-dark.png" title="Mark Gift Received" border="0" /></a>
 																	<a role="button" class="btn btn-secondary" rel="confirmitemarchive" data-content="{$row.name|escape:'htmlall'}" href="item.php?action=archive&itemid={$row.itemid}"><img alt="Archive Gift" title="Archive Gift" src="images/archive-fill-dark.png" border="0" /></a>
@@ -410,7 +410,7 @@ Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
 										{/if}
 										<div class="row row-cols-2 mb-2 g-3 align-items-center">
 											<div class="col-4">
-												<label class="col-form-label" for="url">URL</label>
+												<label class="col-form-label" for="url">Link</label>
 											</div>
 											<div class="col">
 												<input id="url" name="url" type="text" inputmode="url" autocapitalize="off" spellcheck="false" value="" class="form-control{if isset($url_error)} is-invalid{/if}" maxlength="255">

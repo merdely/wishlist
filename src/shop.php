@@ -235,7 +235,8 @@ if (!$opt["auto_connect_family_members"]) {
                         "WHERE userid = ? " .
                     ") " .
                     "AND u.userid != ? " .
-                    "GROUP BY u.userid, u.fullname");
+                    "GROUP BY u.userid, u.fullname " .
+                    "ORDER BY u.fullname ");
         $stmt->bindParam(1, $userid, PDO::PARAM_INT);
         $stmt->bindParam(2, $userid, PDO::PARAM_INT);
         $stmt->bindParam(3, $userid, PDO::PARAM_INT);
