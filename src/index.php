@@ -32,6 +32,15 @@ if (!empty($_GET["message"])) {
 	$message = htmlspecialchars($message, ENT_QUOTES, 'UTF-8');
 }
 
+if (isset($_GET["msgoffset"])) {
+	$msgoffset = filter_var(trim($_GET["msgoffset"]), FILTER_SANITIZE_NUMBER_INT);
+	if ($msgoffset === "" || !is_numeric($msgoffset) || $msgoffset < 0) {
+		die("Invalid message offset ({$_GET["msgoffset"]})");
+	}
+	$_SESSION["msgoffset"] = (int) $msgoffset;
+}
+$msgoffset = $_SESSION["msgoffset"] ?? 0;
+
 /* if we've got `page' on the query string, set the session page indicator. */
 if (isset($_GET["offset"])) {
 	$offset = filter_var(trim($_GET["offset"]), FILTER_SANITIZE_NUMBER_INT);
@@ -301,19 +310,58 @@ if (!$opt["auto_connect_family_members"]) {
 	$prospects = array();
 }
 
+$perpage = (int) $opt["messages_per_page"];
+
+$stmt = $smarty->dbh()->prepare("SELECT COUNT(*) FROM {$opt["table_prefix"]}messages WHERE recipient = ? AND isread = 0");
+$stmt->bindParam(1, $userid, PDO::PARAM_INT);
+$stmt->execute();
+$message_count = (int) $stmt->fetchColumn();
+
+// if acknowledging the last message on the last page emptied it, step back a page
+if ($msgoffset >= $message_count) {
+	$msgoffset = max(0, (int) (floor(($message_count - 1) / $perpage) * $perpage));
+	$_SESSION["msgoffset"] = $msgoffset;
+}
+
 $stmt = $smarty->dbh()->prepare("SELECT messageid, u.fullname, message, created " .
 			"FROM {$opt["table_prefix"]}messages m " .
 			"INNER JOIN {$opt["table_prefix"]}users u ON u.userid = m.sender " .
 			"WHERE m.recipient = ? " .
 				"AND m.isread = 0 " .
-			"ORDER BY created DESC");
+			"ORDER BY created DESC, messageid DESC " .
+			"LIMIT ? OFFSET ?");
 $stmt->bindParam(1, $userid, PDO::PARAM_INT);
+$stmt->bindValue(2, $perpage, PDO::PARAM_INT);
+$stmt->bindValue(3, $msgoffset, PDO::PARAM_INT);
 $stmt->execute();
 $messages = array();
 while ($row = $stmt->fetch()) {
 	$createdDateTime = new DateTime($row['created']);
 	$row['created'] = $createdDateTime->format($opt["date_format"]);
 	$messages[] = $row;
+}
+
+/* $msgpages = array(); */
+/* for ($o = 0, $n = 1; $o < $message_count; $o += $perpage, $n++) { */
+/* 	$msgpages[] = array("offset" => $o, "number" => $n, "active" => ($o == $msgoffset)); */
+/* } */
+$window = 1;                                   // pages shown either side of the current one
+$totalpages = (int) ceil($message_count / $perpage);
+$current = intdiv($msgoffset, $perpage) + 1;
+
+$msgpages = array();
+$lastshown = 0;
+for ($n = 1; $n <= $totalpages; $n++) {
+	if ($n == 1 || $n == $totalpages || abs($n - $current) <= $window) {
+		if ($n - $lastshown == 2) {
+			// a gap of exactly one page: show that page rather than "…"
+			$msgpages[] = array("offset" => ($n - 2) * $perpage, "number" => $n - 1, "active" => false);
+		} elseif ($n - $lastshown > 2) {
+			$msgpages[] = array("gap" => true);
+		}
+		$msgpages[] = array("offset" => ($n - 1) * $perpage, "number" => $n, "active" => ($n == $current));
+		$lastshown = $n;
+	}
 }
 
 $query = "SELECT CONCAT(YEAR(CURDATE()),'-',MONTH(eventdate),'-',DAYOFMONTH(eventdate)) AS DateThisYear, " .
@@ -418,6 +466,11 @@ $smarty->assign('offset', $offset);
 $smarty->assign('shoppees', $shoppees);
 $smarty->assign('prospects', $prospects);
 $smarty->assign('messages', $messages);
+$smarty->assign('message_count', $message_count);
+$smarty->assign('msgoffset', $msgoffset);
+$smarty->assign('msgprev', max(0, $msgoffset - $perpage));
+$smarty->assign('msgnext', $msgoffset + $perpage);
+$smarty->assign('msgpages', $msgpages);
 $smarty->assign('events', $events);
 if (isset($pending)) {
 	$smarty->assign('pending', $pending);

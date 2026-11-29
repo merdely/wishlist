@@ -558,8 +558,8 @@ Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
 					</div> <!-- col -->
 				{/if}
 				<div class="col mb-3">
-					<div class="card h-100">
-						<div class="card-header">Messages</div>
+					<div class="card h-100" id="messages">
+						<div class="card-header">Messages{if $message_count > 0} ({$message_count}){/if}</div>
 						<div class="card-body">
 							<div class="table-responsive">
 								<table class="table table-bordered table-striped">
@@ -578,56 +578,37 @@ Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
 												<td>{$row.fullname|escape:'htmlall'}</td>
 												<td>{$row.message|escape:'htmlall'}</td>
 												<td align="right">
-													<a href="index.php?action=ack&messageid={$row.messageid}"><img alt="Acknowledge" title="Acknowledge" class="theme-image" data-light-src="images/delete-light.png" data-dark-src="images/delete-dark.png" src="images/delete-light.png" border="0"></a>
+                          <a href="index.php?action=ack&messageid={$row.messageid}"><img alt="Acknowledge" title="Acknowledge" class="theme-image" data-light-src="images/delete-light.png" data-dark-src="images/delete-dark.png" src="images/delete-light.png" border="0"></a>
 												</td>
 											</tr>
+										{foreachelse}
+											<tr><td colspan="4" class="text-center text-body-secondary">No new messages.</td></tr>
 										{/foreach}
 									</tbody>
 								</table>
 							</div> <!-- table-responsive -->
+							{if count($msgpages) > 1}
+								<nav aria-label="Message pages">
+									<ul class="pagination pagination-sm justify-content-center mb-0">
+										<li class="page-item{if $msgoffset == 0} disabled{/if}"><a class="page-link" href="index.php?msgoffset={$msgprev}#messages">&laquo;</a></li>
+                    <!--
+										{foreach from=$msgpages item=p}
+											<li class="page-item{if $p.active} active{/if}"><a class="page-link" href="index.php?msgoffset={$p.offset}">{$p.number}</a></li>
+										{/foreach}
+                    -->
+                    {foreach from=$msgpages item=p}
+                      {if isset($p.gap)}
+                        <li class="page-item disabled"><span class="page-link">&hellip;</span></li>
+                      {else}
+                        <li class="page-item{if $p.active} active{/if}"><a class="page-link" href="index.php?msgoffset={$p.offset}#messages">{$p.number}</a></li>
+                      {/if}
+                    {/foreach}
+										<li class="page-item{if $msgnext >= $message_count} disabled{/if}"><a class="page-link" href="index.php?msgoffset={$msgnext}#messages">&raquo;</a></li>
+									</ul>
+								</nav>
+							{/if}
 						</div> <!-- card body -->
 						<div class="card-footer text-body-secondary"><a href="message.php">Send a message</a></div>
-					</div> <!-- card -->
-				</div> <!-- col -->
-				<div class="col mb-3">
-					<div class="card h-100">
-						<div class="card-header">Upcoming events (within {$opt.event_threshold} days)</div>
-						<div class="card-body">
-							<div class="table-responsive">
-								<table class="table table-bordered table-striped">
-									<thead>
-									<tr>
-										<th class="colheader">Name</th>
-										<th class="colheader">Event</th>
-										<th class="colheader">Date</th>
-										<th class="colheader">Days left</th>
-									</tr>
-									</thead>
-									<tbody>
-									{foreach from=$events item=row}
-										<tr>
-											<td>
-												{if $row.fullname == ''}
-													<i>System event</i>
-												{else}
-													{$row.fullname|escape:'htmlall'}
-												{/if}
-											</td>
-											<td>{$row.eventname|escape:'htmlall'}</td>
-											<td>{$row.date}</td>
-											<td>
-												{if $row.daysleft == 0}
-													<b>Today</b>
-												{else}
-													{$row.daysleft}
-												{/if}
-											</td>
-										</tr>
-									{/foreach}
-									</tbody>
-								</table>
-							</div> <!-- table-responsive -->
-						</div> <!-- card body -->
 					</div> <!-- card -->
 				</div> <!-- col -->
 				{if $opt.shop_requires_approval || ($isadmin && $opt.newuser_requires_approval)}

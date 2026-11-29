@@ -95,6 +95,9 @@ function getGlobalOptions() {
 		/* The number of your items that show on each page. */
 		"items_per_page" => 10,
 
+        /* The number of unread messages to show per page on the home page */
+        "messages_per_page" => 3,
+
 		/* The e-mail From: header. */
 		"email_from" => "wishlist@erdelynet.com",
 
