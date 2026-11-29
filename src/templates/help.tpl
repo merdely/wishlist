@@ -17,7 +17,7 @@ Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
 <!DOCTYPE html>
 <html lang="en">
 <head>
-	<title>{$opt.app_name} - My Shopping List</title>
+	<title>{$opt.app_name} - Help</title>
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
 	<link href="css/phpgiftreg.css" rel="stylesheet">
 	<link href="https://cdn.jsdelivr.net/npm/bootstrap@5/dist/css/bootstrap.min.css" rel="stylesheet" crossorigin="anonymous">
@@ -80,14 +80,14 @@ Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
 						<div class="card-header">What's New</div>
 						<div class="card-body">
 							<ul>
-								<li>2024-12-31: Items can be marked "Public" and shared with others via
+								<li>2024-12-31: Gifts can be marked "Public" and shared with others via
 									<div class="input-group">
 										<input type="text" id="readonlyText" class="form-control" value="{$myurl}/shop.php?list={$email}" readonly>
 										<button class="btn btn-primary" id="copyButton">Copy</button>
 									</div>
 								</li>
-								<li>2024-12-31: Marking items as received archives them instead of deletes them</li>
-								<li>2024-12-31: Items can be archived and the Item Archive can be viewed under the profile icon (top-right)</li>
+								<li>2024-12-31: Marking gifts as received archives them instead of deletes them</li>
+								<li>2024-12-31: Gifts can be archived and the Gift Archive can be viewed under the profile icon (top-right)</li>
 								<li>2024-12-17: You are automatically a shopper for your family members</li>
 							</ul>
 						</div> <!-- card body -->
@@ -99,9 +99,9 @@ Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
 						<div class="card-body">
 							<ul>
 								<li>You can click the column headers to sort by that attribute.</li>
-								<li>List each item seperately on your list - do not combine items. (i.e. list each book of a 4-part series separately.)</li>
-								<li>Once you've bought or decided not to buy an item, remember to return to the recipient's gift lists and mark it accordingly.</li>
-								<li>If someone purchases an item on your list, click <img class="theme-image" data-light-src="images/return-light.png" data-dark-src="images/return-dark.png" src="images/return-dark.png" /> to mark it as received.</li>
+								<li>List each gift seperately on your list - do not combine gifts. (i.e. list each book of a 4-part series separately.)</li>
+								<li>Once you've bought or decided not to buy an gift, remember to return to the recipient's gift lists and mark it accordingly.</li>
+								<li>If someone purchases an gift on your list, click <img class="theme-image" data-light-src="images/return-light.png" data-dark-src="images/return-dark.png" src="images/return-dark.png" /> to mark it as received.</li>
 							</ul>
 						</div> <!-- card body -->
 					</div> <!-- card -->
@@ -110,17 +110,17 @@ Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
 					<div class="card h-100">
 						<div class="card-header">My Shopping List Help</div>
 						<div class="card-body">
-							<p>This is a list of all items you have <strong>reserved</strong>.  Once you've bought or decided not to buy an item, remember to return to the recipient's gift lists and mark it accordingly.</p>
+							<p>This is a list of all gifts you have <strong>reserved</strong>.  Once you've bought or decided not to buy an gift, remember to return to the recipient's gift lists and mark it accordingly.</p>
 						</div> <!-- card body -->
 					</div> <!-- card -->
 				</div> <!-- col -->
 				<div class="col">
 					<div class="card h-100">
-						<div class="card-header">My Items Help</div>
+						<div class="card-header">My Gifts Help</div>
 						<div class="card-body">
 							<ul>
 								<li>You can click the column headers to sort by that attribute.</li>
-								<li>Once you've bought or decided not to buy an item, remember to return to the recipient's gift lists and mark it accordingly.</li>
+								<li>Once you've bought or decided not to buy an gift, remember to return to the recipient's gift lists and mark it accordingly.</li>
 								<li><strong>Please login to the Gift Registry site to get the most recent version of this list.</strong></li>
 								<li>For better printing results, please change your print orientation to "Landscape" mode.</li>
 							</ul>
@@ -135,7 +135,7 @@ Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
 							{if $isadmin}
 							<p><strong>System events</strong> are events which belong to no one -- like Christmas -- and will appear on everyone's display.</p>
 							{/if}
-							<p>Marking an item as <strong>Recurring yearly</strong> will cause them to show up year after year.</p>
+							<p>Marking an gift as <strong>Recurring yearly</strong> will cause them to show up year after year.</p>
 						</div> <!-- card body -->
 					</div> <!-- card -->
 				</div> <!-- col -->

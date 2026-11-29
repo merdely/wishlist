@@ -156,7 +156,7 @@ Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
 													<div class="modal-dialog modal-lg modal-dialog-centered">
 														<div class="modal-content">
 															<div class="modal-header">
-																<h5 class="modal-title">Item Info: {$row.name|truncate:60}</h5>
+																<h5 class="modal-title">Gift Info: {$row.name|truncate:60}</h5>
 																<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
 															</div> <!-- modal-header -->
 															<div class="modal-body">
@@ -284,9 +284,9 @@ Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
 																<div>
 																	{if $row.url != ''}<a role="button" class="btn btn-secondary" href="{$row.url}" target="_blank" title="{$row.url}"><img alt="Visit URL" title="Visit URL" src="images/link-dark.png" border="0" /></a>{/if}
 																	{if isset($row.image_filename)}<a role="button" class="btn btn-secondary" href="{$opt.image_subdir}/{$row.image_filename}" title="{$row.name|escape:'htmlall'}" data-lightbox="image-1"><img alt="View Image" title="View Image" src="images/image-dark.png" border="0" /></a>{/if}
-																	<a role="button" class="btn btn-secondary" href="receive.php?itemid={$row.itemid}" ><img alt="Mark Item Received" src="images/return-dark.png" title="Mark Item Received" border="0" /></a>
-																	<a role="button" class="btn btn-secondary" rel="confirmitemarchive" data-content="{$row.name|escape:'htmlall'}" href="item.php?action=archive&itemid={$row.itemid}"><img alt="Archive Item" title="Archive Item" src="images/archive-fill-dark.png" border="0" /></a>
-																	<a role="button" class="btn btn-danger" rel="confirmitemdelete" data-content="{$row.name|escape:'htmlall'}" href="item.php?action=delete&itemid={$row.itemid}"><img alt="Delete Item" title="Delete Item" src="images/bin-dark.png" border="0" /></a>
+																	<a role="button" class="btn btn-secondary" href="receive.php?itemid={$row.itemid}" ><img alt="Mark Gift Received" src="images/return-dark.png" title="Mark Gift Received" border="0" /></a>
+																	<a role="button" class="btn btn-secondary" rel="confirmitemarchive" data-content="{$row.name|escape:'htmlall'}" href="item.php?action=archive&itemid={$row.itemid}"><img alt="Archive Gift" title="Archive Gift" src="images/archive-fill-dark.png" border="0" /></a>
+																	<a role="button" class="btn btn-danger" rel="confirmitemdelete" data-content="{$row.name|escape:'htmlall'}" href="item.php?action=delete&itemid={$row.itemid}"><img alt="Delete Gift" title="Delete Gift" src="images/bin-dark.png" border="0" /></a>
 																	<button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
 																	<button type="submit" class="btn btn-primary">Save</button>
 																</div>
@@ -299,7 +299,7 @@ Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
 												<span title="{$row.description|escape:'htmlall'}{if isset($row.created)} (Added: {$row.created|date_format:"%F"}){/if}">{$row.name|truncate:50|escape:'htmlall'}</span>
 											</a>
 											<span title="{$row.description|escape:'htmlall'}">
-											{if $row.public == 1} &nbsp; <img alt="Item is Public" class="theme-image" data-light-src="images/globe-light.png" data-dark-src="images/globe-dark.png" src="images/globe-light.png" border="0" title="Item is Public">{/if}
+											{if $row.public == 1} &nbsp; <img alt="Gift is Public" class="theme-image" data-light-src="images/globe-light.png" data-dark-src="images/globe-dark.png" src="images/globe-light.png" border="0" title="Gift is Public">{/if}
 										</td>
 										<td nowrap class="text-center">{$row.rankid}</td>
 										<td nowrap class="text-center">{$row.quantity}</td>
@@ -313,10 +313,10 @@ Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
 											{if $row.image_filename != '' && $opt.allow_images}
 												<a href="{$opt.image_subdir}/{$row.image_filename}" title="{$row.name|escape:'htmlall'}" data-lightbox="image-1"><img class="theme-image" data-light-src="images/image-light.png" data-dark-src="images/image-dark.png" src="images/image-light.png" border="0" alt="Image" /></a>&nbsp;
 											{/if}
-											<a href="receive.php?itemid={$row.itemid}" class="text-decoration-none"><img alt="Mark Item Received" class="theme-image" data-light-src="images/return-light.png" data-dark-src="images/return-dark.png" src="images/return-light.png" border="0" title="Mark Item Received" /></a>&nbsp;
-											<a href="#" data-bs-toggle="modal" data-bs-target="#editmodal_{$row.itemid}"><img alt="Edit Item" class="theme-image" data-light-src="images/pencil-light.png" data-dark-src="images/pencil-dark.png" src="images/pencil-light.png" border="0" title="Edit Item" /></a>&nbsp;
-											<a rel="confirmitemarchive" data-content="{$row.name|escape:'htmlall'}" href="item.php?action=archive&itemid={$row.itemid}" class="text-decoration-none"><img alt="Archive Item" class="theme-image" data-light-src="images/archive-fill-light.png" data-dark-src="images/archive-fill-dark.png" src="images/archive-fill-light.png" border="0" alt="Archive" title="Archive Item" /></a>
-											<a rel="confirmitemdelete" data-content="{$row.name|escape:'htmlall'}" href="item.php?action=delete&itemid={$row.itemid}" class="text-decoration-none"><img alt="Delete Item" class="theme-image" data-light-src="images/bin-light.png" data-dark-src="images/bin-dark.png" src="images/bin-light.png" border="0" alt="Delete" title="Delete Item" /></a>
+											<a href="receive.php?itemid={$row.itemid}" class="text-decoration-none"><img alt="Mark Gift Received" class="theme-image" data-light-src="images/return-light.png" data-dark-src="images/return-dark.png" src="images/return-light.png" border="0" title="Mark Gift Received" /></a>&nbsp;
+											<a href="#" data-bs-toggle="modal" data-bs-target="#editmodal_{$row.itemid}"><img alt="Edit Gift" class="theme-image" data-light-src="images/pencil-light.png" data-dark-src="images/pencil-dark.png" src="images/pencil-light.png" border="0" title="Edit Gift" /></a>&nbsp;
+											<a rel="confirmitemarchive" data-content="{$row.name|escape:'htmlall'}" href="item.php?action=archive&itemid={$row.itemid}" class="text-decoration-none"><img alt="Archive Gift" class="theme-image" data-light-src="images/archive-fill-light.png" data-dark-src="images/archive-fill-dark.png" src="images/archive-fill-light.png" border="0" alt="Archive" title="Archive Gift" /></a>
+											<a rel="confirmitemdelete" data-content="{$row.name|escape:'htmlall'}" href="item.php?action=delete&itemid={$row.itemid}" class="text-decoration-none"><img alt="Delete Gift" class="theme-image" data-light-src="images/bin-light.png" data-dark-src="images/bin-dark.png" src="images/bin-light.png" border="0" alt="Delete" title="Delete Gift" /></a>
 										</td>
 									</tr>
 								{/foreach}
@@ -341,7 +341,7 @@ Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
 							<div class="modal-dialog modal-lg modal-dialog-centered">
 								<div class="modal-content">
 									<div class="modal-header">
-										<h5 class="modal-title">Add Item</h5>
+										<h5 class="modal-title">Add Gift</h5>
 										<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
 									</div> <!-- modal-header -->
 									<div class="modal-body">
@@ -461,13 +461,13 @@ Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
 							</div> <!-- modal-dialog -->
 						</div> <!-- modal -->
 					</form>
-					<a href="#" data-bs-toggle="modal" data-bs-target="#addmodal">Add a new item</a>
+					<a href="#" data-bs-toggle="modal" data-bs-target="#addmodal">Add a new gift</a>
 				</div> <!-- card-footer -->
 			</div> <!-- card -->
 			<div class="row row-cols-1 row-cols-md-2 g4">
 				<div class="col mb-3">
 					<div class="card h-100">
-						<div class="card-header">People To Shop For</div>
+						<div class="card-header">Subscriptions</div>
 						<div class="card-body">
 							<div class="table-responsive">
 								<table class="table table-bordered table-striped">
@@ -475,7 +475,7 @@ Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
 										<tr>
 											<th class="colheader">Name</th>
 											<th class="rcolheader">Last Updated</th>
-											<th class="rcolheader"># Items</th>
+											<th class="rcolheader"># Gifts</th>
 											<th>&nbsp;</th>
 										</tr>
 									</thead>
