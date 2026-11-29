@@ -460,6 +460,7 @@ $smarty->assign('ranks', $ranks);
 $smarty->assign('myitems', $myitems);
 $smarty->assign('myitems_count', $myitems_count);
 $smarty->assign('offset', $offset);
+$smarty->assign('shopfor', 0);
 $smarty->assign('shoppees', $shoppees);
 $smarty->assign('prospects', $prospects);
 $smarty->assign('messages', $messages);
