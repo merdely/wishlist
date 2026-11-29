@@ -319,6 +319,8 @@ Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
 														<i>Bought by {$row.bfullname|escape:'htmlall'}.</i>
 													</td>
 													<td> <!-- actions -->
+                            {if $row.url != ''}<a href="{$row.url|escape:'htmlall'}" target="_blank"><img class="theme-image" data-light-src="images/link-light.png" data-dark-src="images/link-dark.png" src="images/link-light.png" border="0" alt="Image" /></a>&nbsp;{/if}
+                            {if $row.image_filename != '' && $opt.allow_images}<a href="{$opt.image_subdir}/{$row.image_filename}" title="{$row.description|escape:'htmlall'}" data-lightbox="image-1"><img class="theme-image" data-light-src="images/image-light.png" data-dark-src="images/image-dark.png" src="images/image-light.png" border="0" alt="Image" /></a>&nbsp;{/if}
 													{* </td> *}
 												{/if}
 											{/if}
