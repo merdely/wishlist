@@ -341,10 +341,11 @@ Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
 				<div class="row row-cols-1 row-cols-md-2 g4 d-flex d-flex justify-content-center">
 					<div class="col mb-3">
 						<div class="card mb-3">
-							<div class="card-header"><h1>{$ufullname|escape:'htmlall'} Info</h1></div>
+							<h1 class="card-header">{$ufullname|escape:'htmlall'} Info</h1>
 							<div class="card-body">
 								{if $uemail != ''}
-									Email Address: {$uemail|escape:'htmlall'}<br /><br />
+									Email Address:
+                  <a href="mailto:{$uemail|escape:'htmlall'}">{$uemail|escape:'htmlall'}</a><br /><br />
 								{/if}
 								{if $ucomment != ''}
 									{$ucomment|escape:'htmlall'|nl2br}
