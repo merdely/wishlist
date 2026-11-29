@@ -92,6 +92,45 @@ Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
 					</div> <!-- card body -->
 				</div> <!-- card -->
 			{/if}
+      {$showupcoming=0}
+      {foreach from=$events item=row}
+        {if $row.daysleft <= $opt.event_threshold}
+        {$showupcoming=1}
+        {/if}
+      {/foreach}
+      {if $showupcoming == 1}
+      <div class="card mb-3">
+        <h4 class="card-header">Upcoming events (within {$opt.event_threshold} days)</h4>
+        <div class="card-body">
+          <div style="text-align: center">
+            {foreach from=$events item=row}
+              {$daythreshold=7}
+              {if $row.daysleft <= $daythreshold}<b><span style="text-decoration: underline">{/if}
+              {$row.eventname|escape:'htmlall'}
+              ({$row.date} - 
+                {if $row.daysleft == 0}
+                  Today){if $row.daysleft <= $daythreshold}</span></b>{/if}
+                {else}
+                  in {$row.daysleft} days){if $row.daysleft <= $daythreshold}</span></b>{/if}
+                {/if}
+              {if !$row@last} | {/if}
+            {/foreach}
+          </div> <!-- center -->
+        </div> <!-- card body -->
+      </div> <!-- card -->
+      {/if}
+      <div class="card mb-3">
+        <h4 class="card-header">Shop for Someone Else</h4>
+        <div class="card-body">
+          <div style="text-align: center">
+            {foreach from=$shoppees item=row}
+              {if $row.userid != $shopfor}<a href="shop.php?shopfor={$row.userid}">{else}<b>{/if}
+                <span style="white-space: nowrap">{$row.fullname|escape:'htmlall'}</span>{if
+              $row.userid != $shopfor}</a>{else}</b>{/if}{if !$row@last} | {/if}
+            {/foreach}
+          </div> <!-- center -->
+        </div> <!-- card body -->
+      </div> <!-- card -->
 			<div class="card mb-3">
 				<div class="card-header"><h1>My Wishlist</h1></div>
 				<div class="card-body">
@@ -457,15 +496,19 @@ Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
 												<td align="right">{$row.list_stamp}</td>
 												<td align="right">{$row.itemcount}</td>
 												<td align="right" nowrap>
+                          <!--
 													{if $row.itemcount > 0}
 														<a href="shop.php?shopfor={$row.userid}"><img alt="Shop for {$row.fullname|escape:'htmlall'}" class="theme-image" data-light-src="images/store-light.png" data-dark-src="images/store-dark.png" src="images/store-light.png" border="0" title="Shop for {$row.fullname|escape:'htmlall'}"></a>
 													{/if}
+                          -->
 													{if !$row.is_unsubscribed}
 														<a href="index.php?action=unsubscribe&shoppee={$row.userid}"><img alt="Unsubscribe from {$row.fullname|escape:'htmlall'}'s updates" class="theme-image" data-light-src="images/delete-light.png" data-dark-src="images/delete-dark.png" src="images/delete-light.png" border="0" title="Unsubscribe from {$row.fullname|escape:'htmlall'}'s updates"></a>
 													{else}
 														<a href="index.php?action=subscribe&shoppee={$row.userid}"><img alt="Subscribe to {$row.fullname|escape:'htmlall'}'s updates" class="theme-image" data-light-src="images/podcast-light.png" data-dark-src="images/podcast-dark.png" src="images/podcast-light.png" border="0" title="Subscribe to {$row.fullname|escape:'htmlall'}'s updates"></a>
 													{/if}
+                          <!--
 													<a rel="confirmunshop" data-content="{$row.fullname|escape:'htmlall'}" href="index.php?action=cancel&shopfor={$row.userid}"><img class="theme-image" data-light-src="images/bin-light.png" data-dark-src="images/bin-dark.png" src="images/bin-light.png" border="0" alt="Don't shop for {$row.fullname|escape:'htmlall'} anymore" title="Don't shop for {$row.fullname|escape:'htmlall'} anymore" /></a>
+                          -->
 												</td>
 											</tr>
 										{/foreach}
