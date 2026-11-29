@@ -490,19 +490,11 @@ Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
 												<td align="right">{$row.list_stamp}</td>
 												<td align="right">{$row.itemcount}</td>
 												<td align="right" nowrap>
-                          <!--
-													{if $row.itemcount > 0}
-														<a href="shop.php?shopfor={$row.userid}"><img alt="Shop for {$row.fullname|escape:'htmlall'}" class="theme-image" data-light-src="images/store-light.png" data-dark-src="images/store-dark.png" src="images/store-light.png" border="0" title="Shop for {$row.fullname|escape:'htmlall'}"></a>
-													{/if}
-                          -->
 													{if !$row.is_unsubscribed}
 														<a href="index.php?action=unsubscribe&shoppee={$row.userid}"><img alt="Unsubscribe from {$row.fullname|escape:'htmlall'}'s updates" class="theme-image" data-light-src="images/delete-light.png" data-dark-src="images/delete-dark.png" src="images/delete-light.png" border="0" title="Unsubscribe from {$row.fullname|escape:'htmlall'}'s updates"></a>
 													{else}
 														<a href="index.php?action=subscribe&shoppee={$row.userid}"><img alt="Subscribe to {$row.fullname|escape:'htmlall'}'s updates" class="theme-image" data-light-src="images/podcast-light.png" data-dark-src="images/podcast-dark.png" src="images/podcast-light.png" border="0" title="Subscribe to {$row.fullname|escape:'htmlall'}'s updates"></a>
 													{/if}
-                          <!--
-													<a rel="confirmunshop" data-content="{$row.fullname|escape:'htmlall'}" href="index.php?action=cancel&shopfor={$row.userid}"><img class="theme-image" data-light-src="images/bin-light.png" data-dark-src="images/bin-dark.png" src="images/bin-light.png" border="0" alt="Don't shop for {$row.fullname|escape:'htmlall'} anymore" title="Don't shop for {$row.fullname|escape:'htmlall'} anymore" /></a>
-                          -->
 												</td>
 											</tr>
 										{/foreach}
@@ -585,11 +577,6 @@ Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
 								<nav aria-label="Message pages">
 									<ul class="pagination pagination-sm justify-content-center mb-0">
 										<li class="page-item{if $msgoffset == 0} disabled{/if}"><a class="page-link" href="index.php?msgoffset={$msgprev}#messages">&laquo;</a></li>
-                    <!--
-										{foreach from=$msgpages item=p}
-											<li class="page-item{if $p.active} active{/if}"><a class="page-link" href="index.php?msgoffset={$p.offset}">{$p.number}</a></li>
-										{/foreach}
-                    -->
                     {foreach from=$msgpages item=p}
                       {if isset($p.gap)}
                         <li class="page-item disabled"><span class="page-link">&hellip;</span></li>

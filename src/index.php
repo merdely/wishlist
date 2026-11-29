@@ -341,11 +341,7 @@ while ($row = $stmt->fetch()) {
 	$messages[] = $row;
 }
 
-/* $msgpages = array(); */
-/* for ($o = 0, $n = 1; $o < $message_count; $o += $perpage, $n++) { */
-/* 	$msgpages[] = array("offset" => $o, "number" => $n, "active" => ($o == $msgoffset)); */
-/* } */
-$window = 1;                                   // pages shown either side of the current one
+$window = 1; // pages shown either side of the current one
 $totalpages = (int) ceil($message_count / $perpage);
 $current = intdiv($msgoffset, $perpage) + 1;
 
