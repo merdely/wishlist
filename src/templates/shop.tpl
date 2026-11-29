@@ -17,7 +17,7 @@ Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
 <!DOCTYPE html>
 <html lang="en">
 <head>
-	<title>{$opt.app_name} - Shopping List for {$ufullname}</title>
+	<title>{$opt.app_name} - Wishlist for {$ufullname}</title>
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
 	<link href="css/phpgiftreg.css" rel="stylesheet">
 	<link href="https://cdn.jsdelivr.net/npm/bootstrap@5/dist/css/bootstrap.min.css" rel="stylesheet" crossorigin="anonymous">
@@ -52,19 +52,47 @@ Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
 					<div class="card-header">Help</div>
 					<div class="card-body">
 						<ul>
-							<li>If you intend to purchase a gift for this person, click the <img src="images/locked-light.png"> icon.  If you end up actually purchasing it, come back and click the <img src="images/credit-card-3-light.png"> icon.  If you change your mind and don't want to buy it, come back and click the <img src="images/unlocked-light.png"> icon.</li>
-							<li>If you return something you've purchased, come back and click the <img src="images/return-light.png"> icon.  It will remain reserved for you.</li>
-							<li>Just because an item has a URL listed doesn't mean you have to buy it from there (unless the comment says so).</li>
-							<li>You can click the column headers to sort by that attribute.</li>
-							{if !$public_view}
-								<li>If you see something you'd like for yourself, click the <img src="images/split-2-light.png"> icon to copy it to your own list.</li>
-							{/if}
+							<li>Just because an gift has a web link, it doesn't mean you have to buy it there (unless the comment says so)</li>
+              <li>Sort list: Click a column heading (Name, Ranking, ...)</li>
+              <li>Clicking <img src="images/credit-card-3-light.png" /> does not actually buy the item. Go to the link <img src="images/link-light.png" /> to actually purchase
+              <li>Click gift Name to view more information about gift</li>
+              <li>Gift purchasing process:
+                <ol>
+                  <li>View gift in someone's wishlist</li>
+                  <li>Click link <img src="images/link-light.png" /></li>
+                  <li>Buy it now <img src="images/credit-card-3-light.png" /> <b>OR</b> Plan to buy later and reserve the gift <img src="images/locked-light.png" /></li>
+                </ol>
+              </li>
 						</ul>
+            <hr />
+            <div style="text-align: center">
+              <span style="white-space: nowrap"><img src="images/link-light.png" />: View link for gift</span> | 
+              <span style="white-space: nowrap"><img src="images/image-light.png" />: View image for gift</span> | 
+              <span style="white-space: nowrap"><img src="images/locked-light.png" />: Reserve gift to buy later</span> | 
+              <span style="white-space: nowrap"><img src="images/unlocked-light.png" />: Un-reserve gift</span> | 
+              <span style="white-space: nowrap"><img src="images/credit-card-3-light.png" />: Mark gift as purchased by you</span> | 
+              <span style="white-space: nowrap"><img src="images/return-light.png" />: Mark gift as not purchased</span> | 
+              {if !$public_view}
+                <span style="white-space: nowrap"><img src="images/split-2-light.png" />: Add gift to your wishlist</span>
+              {/if}
+            </div>
 					</div> <!-- card body -->
 				</div> <!-- card -->
 		{/if}
+      <div class="card mb-3">
+        <h4 class="card-header">Shop for Someone Else</h4>
+        <div class="card-body">
+          <div style="text-align: center">
+            {foreach from=$shoppees item=row}
+              {if $row.userid != $shopfor}<a href="shop.php?shopfor={$row.userid}">{else}<b>{/if}
+                <span style="white-space: nowrap">{$row.fullname|escape:'htmlall'}</span>{if
+              $row.userid != $shopfor}</a>{else}</b>{/if}{if !$row@last} | {/if}
+            {/foreach}
+          </div> <!-- center -->
+        </div> <!-- card body -->
+      </div> <!-- card -->
 			<div class="card mb-3">
-				<div class="card-header"><h1>Shopping List for {$ufullname|escape:'htmlall'}</h1></div>
+				<h1 class="card-header">Wishlist for {$ufullname|escape:'htmlall'}</h1>
 				<div class="card-body">
 					<div class="table-responsive">
 						<table class="table table-bordered table-striped">
@@ -326,12 +354,6 @@ Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
 					</div> <!-- col -->
 				</div> <!-- row -->
 			{/if}
-			<div class="card text-bg-info mb-3">
-				<div class="card-header">Legend</div>
-				<div class="card-body text-center">
-					<img src="images/locked-light.png" alt="Reserve" title="Reserve"> = Reserve, <img src="images/unlocked-light.png" alt="Release" title="Release"> = Release, <img src="images/credit-card-3-light.png" alt="Purchase" title="Purchase"> = Purchase, <img src="images/return-light.png" alt="Return" title="Return"> = Return{if !$public_view}, <img src="images/split-2-light.png" alt="I Want This Too" title="I Want This Too"> = I Want This Too{/if}
-				</div> <!-- card body -->
-			</div> <!-- card -->
 		</div>
 	</main>
 	{include file='footer.tpl'}

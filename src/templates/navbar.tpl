@@ -26,11 +26,14 @@ Inspired from https://getbootstrap.com/docs/4.0/components/navbar/#supported-con
 		<div class="collapse navbar-collapse" id="navbarSupportedContent">
 			<ul class="navbar-nav me-auto mb-2 mb-lg-0">
 				<li class="nav-item">
-					<a class="nav-link" href="shoplist.php">My Shopping List</a>
+					<a class="nav-link" href="index.php">My Wishlist</a>
 				</li>
 				<li class="nav-item">
-					<a class="nav-link" href="mylist.php">My Items (printable)</a>
+					<a class="nav-link" href="mylist.php">My Wishlist (printable)</a>
 				</li>
+        <li class="nav-item">
+        <a class="nav-link" href="shoplist.php">My Shopping List</a>
+        </li>
 				<li class="nav-item">
 					<a class="nav-link" href="event.php">Manage Events</a>
 				</li>

@@ -56,7 +56,6 @@ Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
 			{/if}
 		});
 	</script>
-
 </head>
 <body>
 	{include file='navbar.tpl'}
@@ -71,18 +70,30 @@ Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
 				<div class="card text-bg-info mb-3">
 					<div class="card-header">Help</div>
 					<div class="card-body">
-					<ul>
-						<li>You can click the column headers to sort by that attribute.</li>
-						<li>List each item seperately on your list - do not combine items. (i.e. list each book of a 4-part series separately.)</li>
-						<li>Once you've bought or decided not to buy an item, remember to return to the recipient's gift lists and mark it accordingly.</li>
-						<li>If someone purchases an item on your list, click <img src="images/return-light.png" /> to mark it as received.</li>
-						<li>To archive an item on your list, click <img src="images/archive-fill-light.png" />.</li>
-					</ul>
+            <ul>
+              <li>Add each gift seperately to your list - do not combine gift items: add each book of a 4-part series separately</li>
+              <li>Sort list: Click a column heading (Name, Ranking, ...)</li>
+              <li>Make buttons larger (mobile): Pinch to zoom</li>
+              <li>Hide this help: Click profile icon (top-right), Update Profile, uncheck "Show help text"</li>
+            </ul>
+            <hr/>
+            <div style="text-align: center">
+              <span style="white-space: nowrap"><img src="images/link-light.png" />: View link for gift</span> | 
+              <span style="white-space: nowrap"><img src="images/image-light.png" />: View image of gift</span> | 
+              <span style="white-space: nowrap"><img src="images/return-light.png" />: Mark gift as received</span> | 
+              <span style="white-space: nowrap"><img src="images/pencil-light.png" />: Edit gift</span> | 
+              <span style="white-space: nowrap"><img src="images/archive-fill-light.png" />: Archive gift</span> | 
+              <span style="white-space: nowrap"><img src="images/bin-light.png" />: Delete gift</span></li>
+            </div>
+            <div style="text-align: center">
+              <span style="white-space: nowrap"><img src="images/podcast-light.png" />: Subscribe to person's updates</span></li> | 
+              <span style="white-space: nowrap"><img src="images/delete-light.png" />: Unsubscribe from person's updates</span></li>
+            </div>
 					</div> <!-- card body -->
 				</div> <!-- card -->
 			{/if}
 			<div class="card mb-3">
-				<div class="card-header"><h1>My Items</h1></div>
+				<div class="card-header"><h1>My Wishlist</h1></div>
 				<div class="card-body">
 					<div class="table-responsive">
 						<table class="table table-bordered table-striped">

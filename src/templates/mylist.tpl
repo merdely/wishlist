@@ -17,7 +17,7 @@ Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
 <!DOCTYPE html>
 <html lang="en">
 <head>
-	<title>{$opt.app_name} - My Items</title>
+	<title>{$opt.app_name} - My Wishlist</title>
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
 	<link href="css/phpgiftreg.css" rel="stylesheet">
 	<link href="https://cdn.jsdelivr.net/npm/bootstrap@5/dist/css/bootstrap.min.css" rel="stylesheet" crossorigin="anonymous">
@@ -50,7 +50,7 @@ Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
 				</div> <!-- card -->
 			{/if}
 			<div class="card mb-3">
-				<div class="card-header"><h1>My Items</h1></div>
+				<div class="card-header"><h1>My Wishlist</h1></div>
 				<div class="card-body">
 					<div class="table-responsive">
 						<table class="table table-bordered table-striped">
