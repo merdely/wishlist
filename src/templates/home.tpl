@@ -71,7 +71,7 @@ Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
 					<div class="card-header">Help</div>
 					<div class="card-body">
             <ul>
-              <li>Add each gift seperately to your list - do not combine gift items: add each book of a 4-part series separately</li>
+              <li>Add each gift separately to your list - do not combine gift items: add each book of a 4-part series separately</li>
               <li>Sort list: Click a column heading (Name, Ranking, ...)</li>
               <li>Make buttons larger (mobile): Pinch to zoom</li>
               <li>Hide this help: Click profile icon (top-right), Update Profile, uncheck "Show help text"</li>

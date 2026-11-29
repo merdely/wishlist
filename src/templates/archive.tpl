@@ -73,7 +73,7 @@ Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
 					<div class="card-body">
 					<ul>
 						<li>You can click the column headers to sort by that attribute.</li>
-						<li>List each item seperately on your list - do not combine items. (i.e. list each book of a 4-part series separately.)</li>
+						<li>List each item separately on your list - do not combine items. (i.e. list each book of a 4-part series separately.)</li>
 						<li>Once you've bought or decided not to buy an item, remember to return to the recipient's gift lists and mark it accordingly.</li>
 						<li>If someone purchases an item on your list, click <img src="images/return-light.png" /> to mark it as received.</li>
 						<li>To unarchive an item on your list, click <img src="images/basket3-fill-light.png" />.</li>

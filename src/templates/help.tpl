@@ -99,7 +99,7 @@ Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
 						<div class="card-body">
 							<ul>
 								<li>You can click the column headers to sort by that attribute.</li>
-								<li>List each gift seperately on your list - do not combine gifts. (i.e. list each book of a 4-part series separately.)</li>
+								<li>List each gift separately on your list - do not combine gifts. (i.e. list each book of a 4-part series separately.)</li>
 								<li>Once you've bought or decided not to buy a gift, remember to return to the recipient's gift lists and mark it accordingly.</li>
 								<li>If someone purchases a gift on your list, click <img class="theme-image" data-light-src="images/return-light.png" data-dark-src="images/return-dark.png" src="images/return-dark.png" /> to mark it as received.</li>
 							</ul>
