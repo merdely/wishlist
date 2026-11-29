@@ -280,10 +280,10 @@ if (!$opt["auto_connect_family_members"]) {
 	}
 } else {
 	# When family members are automatically connected as shoppers
-	$stmt = $smarty->dbh()->prepare("SELECT u.userid, u.fullname, u.comment, u.list_stamp, ISNULL(sub.subscriber) AS is_unsubscribed, COUNT(i.itemid) AS itemcount " .
+	$stmt = $smarty->dbh()->prepare("SELECT u.userid, u.fullname, u.comment, u.list_stamp, ISNULL(sub.subscriber) AS is_unsubscribed, COUNT(DISTINCT i.itemid) AS itemcount " .
 				"FROM {$opt["table_prefix"]}users u " .
 				"JOIN {$opt["table_prefix"]}memberships m ON u.userid = m.userid " .
-				"LEFT JOIN {$opt["table_prefix"]}items i ON u.userid = i.userid " .
+				"LEFT JOIN {$opt["table_prefix"]}items i ON u.userid = i.userid AND i.archive = 0 " .
 				"LEFT JOIN {$opt["table_prefix"]}subscriptions sub ON sub.publisher = u.userid AND sub.subscriber = ? " .
 				"WHERE m.familyid IN ( " .
 					"SELECT familyid " .
