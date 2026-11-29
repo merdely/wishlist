@@ -207,4 +207,80 @@ function fixForJavaScript($s) {
 	$s = str_replace("\n","<br />",$s);
 	return $s;
 }
+
+/* The people $userid can shop for, with their list details. With
+   auto_connect_family_members, that's everyone who shares a family with
+   them; otherwise it's whoever has approved them as a shopper.
+   itemcount leaves out archived items. */
+function getShoppees($userid, $dbh, $opt) {
+	if ($opt["auto_connect_family_members"]) {
+		$stmt = $dbh->prepare("SELECT u.userid, u.fullname, u.comment, u.list_stamp, ISNULL(sub.subscriber) AS is_unsubscribed, COUNT(DISTINCT i.itemid) AS itemcount " .
+					"FROM {$opt["table_prefix"]}users u " .
+					"INNER JOIN {$opt["table_prefix"]}memberships m ON u.userid = m.userid " .
+					"LEFT OUTER JOIN {$opt["table_prefix"]}items i ON u.userid = i.userid AND i.archive = 0 " .
+					"LEFT OUTER JOIN {$opt["table_prefix"]}subscriptions sub ON sub.publisher = u.userid AND sub.subscriber = ? " .
+					"WHERE m.familyid IN (SELECT familyid FROM {$opt["table_prefix"]}memberships WHERE userid = ?) " .
+						"AND u.userid != ? " .
+					"GROUP BY u.userid, u.fullname, u.comment, u.list_stamp, sub.subscriber " .
+					"ORDER BY u.fullname");
+		$stmt->bindParam(1, $userid, PDO::PARAM_INT);
+		$stmt->bindParam(2, $userid, PDO::PARAM_INT);
+		$stmt->bindParam(3, $userid, PDO::PARAM_INT);
+	}
+	else {
+		$stmt = $dbh->prepare("SELECT u.userid, u.fullname, u.comment, u.list_stamp, ISNULL(sub.subscriber) AS is_unsubscribed, COUNT(i.itemid) AS itemcount " .
+					"FROM {$opt["table_prefix"]}shoppers s " .
+					"INNER JOIN {$opt["table_prefix"]}users u ON u.userid = s.mayshopfor " .
+					"LEFT OUTER JOIN {$opt["table_prefix"]}items i ON u.userid = i.userid AND i.archive = 0 " .
+					"LEFT OUTER JOIN {$opt["table_prefix"]}subscriptions sub ON sub.publisher = u.userid AND sub.subscriber = ? " .
+					"WHERE s.shopper = ? " .
+						"AND pending = 0 " .
+					"GROUP BY u.userid, u.fullname, u.comment, u.list_stamp, sub.subscriber " .
+					"ORDER BY u.fullname");
+		$stmt->bindParam(1, $userid, PDO::PARAM_INT);
+		$stmt->bindParam(2, $userid, PDO::PARAM_INT);
+	}
+	$stmt->execute();
+	$shoppees = array();
+	while ($row = $stmt->fetch()) {
+		if ($row['list_stamp'] == 0) {
+			$row['list_stamp'] = '-';
+		}
+		else {
+			$listStampDate = new DateTime($row['list_stamp']);
+			$row['list_stamp'] = $listStampDate->format($opt["date_format"]);
+		}
+		$shoppees[] = $row;
+	}
+	return $shoppees;
+}
+
+/* Family members $userid could ask to shop for (or has already asked).
+   Empty with auto_connect_family_members, since everyone is connected. */
+function getProspects($userid, $dbh, $opt) {
+	if ($opt["auto_connect_family_members"]) {
+		return array();
+	}
+	$stmt = $dbh->prepare("SELECT DISTINCT u.userid, u.fullname, s.pending " .
+				"FROM {$opt["table_prefix"]}memberships mymem " .
+				"INNER JOIN {$opt["table_prefix"]}memberships others " .
+					"ON others.familyid = mymem.familyid AND others.userid <> ? " .
+				"INNER JOIN {$opt["table_prefix"]}users u " .
+					"ON u.userid = others.userid " .
+				"LEFT OUTER JOIN {$opt["table_prefix"]}shoppers s " .
+					"ON s.mayshopfor = others.userid AND s.shopper = ? " .
+				"WHERE mymem.userid = ? " .
+					"AND (s.pending IS NULL OR s.pending = 1) " .
+					"AND u.approved = 1 " .
+				"ORDER BY u.fullname");
+	$stmt->bindParam(1, $userid, PDO::PARAM_INT);
+	$stmt->bindParam(2, $userid, PDO::PARAM_INT);
+	$stmt->bindParam(3, $userid, PDO::PARAM_INT);
+	$stmt->execute();
+	$prospects = array();
+	while ($row = $stmt->fetch()) {
+		$prospects[] = $row;
+	}
+	return $prospects;
+}
 ?>

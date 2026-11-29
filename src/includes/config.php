@@ -65,6 +65,9 @@ function getGlobalOptions() {
 		/* The maximum number of days before an event which produces a notification. */
 		"event_threshold" => "60",
 
+		/* Upcoming events this many days away or fewer are highlighted on the home page. */
+		"event_urgent_days" => 7,
+
 		/* Whether or not requesting to shop for someone is immediately approved. 
 			0 = auto-approve,
 			1 = require approval

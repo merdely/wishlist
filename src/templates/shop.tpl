@@ -80,19 +80,8 @@ Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
 				</div> <!-- card -->
 		{/if}
     {if !$public_view}
-      <div class="card mb-3">
-        <h4 class="card-header">Shop for Someone Else</h4>
-        <div class="card-body">
-          <div style="text-align: center">
-            {foreach from=$shoppees item=row}
-              {if $row.userid != $shopfor}<a href="shop.php?shopfor={$row.userid}">{else}<b>{/if}
-                <span style="white-space: nowrap">{$row.fullname|escape:'htmlall'}</span>{if
-              $row.userid != $shopfor}</a>{else}</b>{/if}{if !$row@last} | {/if}
-            {/foreach}
-          </div> <!-- center -->
-        </div> <!-- card body -->
-      </div> <!-- card -->
-		{/if}
+      {include file='shoppees_bar.tpl'}
+    {/if}
 			<div class="card mb-3">
 				<h1 class="card-header">Wishlist for {$ufullname|escape:'htmlall'}</h1>
 				<div class="card-body">
@@ -250,7 +239,7 @@ Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
 											{$row.avail} remaining.<br />
 										</td>
 										<td nowrap align="right"> <!-- actions -->
-											{if $row.url != ''}<a href="{$row.url|escape:'htmlall'}" target="_blank"><img class="theme-image" data-light-src="images/link-light.png" data-dark-src="images/link-dark.png" src="images/link-light.png" border="0" alt="Image" /></a>&nbsp;{/if}
+											{if $row.url != ''}<a href="{$row.url|escape:'htmlall'}" target="_blank"><img class="theme-image" data-light-src="images/link-light.png" data-dark-src="images/link-dark.png" src="images/link-light.png" border="0" alt="Link" /></a>&nbsp;{/if}
 											{if $row.image_filename != '' && $opt.allow_images}<a href="{$opt.image_subdir}/{$row.image_filename}" title="{$row.description|escape:'htmlall'}" data-lightbox="image-1"><img class="theme-image" data-light-src="images/image-light.png" data-dark-src="images/image-dark.png" src="images/image-light.png" border="0" alt="Image" /></a>&nbsp;{/if}
 											{if $row.avail > 0 || $row.ireserved > 0 || $row.ibought > 0}
 												{if $row.avail > 0}
@@ -273,7 +262,7 @@ Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
 												<i>Available.</i>
 											</td>
 											<td nowrap align="right"> <!-- actions -->
-												{if $row.url != ''}<a href="{$row.url|escape:'htmlall'}" target="_blank"><img class="theme-image" data-light-src="images/link-light.png" data-dark-src="images/link-dark.png" src="images/link-light.png" border="0" alt="Image" /></a>&nbsp;{/if}
+												{if $row.url != ''}<a href="{$row.url|escape:'htmlall'}" target="_blank"><img class="theme-image" data-light-src="images/link-light.png" data-dark-src="images/link-dark.png" src="images/link-light.png" border="0" alt="Link" /></a>&nbsp;{/if}
 												{if $row.image_filename != '' && $opt.allow_images}<a href="{$opt.image_subdir}/{$row.image_filename}" title="{$row.description|escape:'htmlall'}" data-lightbox="image-1"><img class="theme-image" data-light-src="images/image-light.png" data-dark-src="images/image-dark.png" src="images/image-light.png" border="0" alt="Image" /></a>&nbsp;{/if}
 												<a href="shop.php?action=reserve&itemid={$row.itemid}&shopfor={$shopfor}"><img alt="Reserve Gift" title="Reserve Gift" class="theme-image" data-light-src="images/locked-light.png" data-dark-src="images/locked-dark.png" src="images/locked-light.png" border="0" /></a>&nbsp;<a href="shop.php?action=purchase&itemid={$row.itemid}&shopfor={$shopfor}"><img alt="Purchase Gift" title="Purchase Gift" class="theme-image" data-light-src="images/credit-card-3-light.png" data-dark-src="images/credit-card-3-dark.png" src="images/credit-card-3-light.png" border="0" /></a>
 							{* </td> *}
@@ -283,8 +272,8 @@ Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
 												<td> <!-- status -->
 													<i><b>Reserved by you.</b></i>
 												</td>
-												<td align="right"> <!-- actions -->
-													{if $row.url != ''}<a href="{$row.url|escape:'htmlall'}" target="_blank"><img class="theme-image" data-light-src="images/link-light.png" data-dark-src="images/link-dark.png" src="images/link-light.png" border="0" alt="Image" /></a>&nbsp;{/if}
+												<td nowrap align="right"> <!-- actions -->
+													{if $row.url != ''}<a href="{$row.url|escape:'htmlall'}" target="_blank"><img class="theme-image" data-light-src="images/link-light.png" data-dark-src="images/link-dark.png" src="images/link-light.png" border="0" alt="Link" /></a>&nbsp;{/if}
 													{if $row.image_filename != '' && $opt.allow_images}<a href="{$opt.image_subdir}/{$row.image_filename}" title="{$row.description|escape:'htmlall'}" data-lightbox="image-1"><img class="theme-image" data-light-src="images/image-light.png" data-dark-src="images/image-dark.png" src="images/image-light.png" border="0" alt="Image" /></a>&nbsp;{/if}
 													<a href="shop.php?action=release&itemid={$row.itemid}&shopfor={$shopfor}"><img alt="Release Gift" title="Release Gift" class="theme-image" data-light-src="images/unlocked-light.png" data-dark-src="images/unlocked-dark.png" src="images/unlocked-light.png" border="0" /></a>&nbsp;<a href="shop.php?action=purchase&itemid={$row.itemid}&shopfor={$shopfor}"><img alt="Purchase Gift" title="Purchase Gift" class="theme-image" data-light-src="images/credit-card-3-light.png" data-dark-src="images/credit-card-3-dark.png" src="images/credit-card-3-light.png" border="0" /></a>
 												{* </td> *}
@@ -296,7 +285,7 @@ Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
 														<i>Reserved by {$row.rfullname|escape:'htmlall'}.</i>
 													{/if}
 												</td>
-												<td> <!-- actions -->
+												<td nowrap align="right"> <!-- actions -->
                           {if $row.url != ''}<a href="{$row.url|escape:'htmlall'}" target="_blank"><img class="theme-image" data-light-src="images/link-light.png" data-dark-src="images/link-dark.png" src="images/link-light.png" border="0" alt="Link" /></a>&nbsp;{/if}
                           {if $row.image_filename != '' && $opt.allow_images}<a href="{$opt.image_subdir}/{$row.image_filename}" title="{$row.description|escape:'htmlall'}" data-lightbox="image-1"><img class="theme-image" data-light-src="images/image-light.png" data-dark-src="images/image-dark.png" src="images/image-light.png" border="0" alt="Image" /></a>&nbsp;{/if}
 												{* </td> *}
@@ -306,8 +295,8 @@ Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
 												<td> <!-- status -->
 													<i><b>Bought by you.</b></i>
 												</td>
-												<td align="right"> <!-- actions -->
-													{if $row.url != ''}<a href="{$row.url|escape:'htmlall'}" target="_blank"><img class="theme-image" data-light-src="images/link-light.png" data-dark-src="images/link-dark.png" src="images/link-light.png" border="0" alt="Image" /></a>&nbsp;{/if}
+												<td nowrap align="right"> <!-- actions -->
+													{if $row.url != ''}<a href="{$row.url|escape:'htmlall'}" target="_blank"><img class="theme-image" data-light-src="images/link-light.png" data-dark-src="images/link-dark.png" src="images/link-light.png" border="0" alt="Link" /></a>&nbsp;{/if}
 													{if $row.image_filename != '' && $opt.allow_images}<a href="{$opt.image_subdir}/{$row.image_filename}" title="{$row.description|escape:'htmlall'}" data-lightbox="image-1"><img class="theme-image" data-light-src="images/image-light.png" data-dark-src="images/image-dark.png" src="images/image-light.png" border="0" alt="Image" /></a>&nbsp;{/if}
 													<a href="shop.php?action=return&itemid={$row.itemid}&shopfor={$shopfor}"><img alt="Return Gift" title="Return Gift" class="theme-image" data-light-src="images/return-light.png" data-dark-src="images/return-dark.png" src="images/return-light.png" border="0" /></a>
 												{* </td> *}
@@ -316,7 +305,7 @@ Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
 													<td> <!-- status -->
 														<i>Bought.</i>
 													</td>
-													<td> <!-- actions -->
+													<td nowrap align="right"> <!-- actions -->
                             {if $row.url != ''}<a href="{$row.url|escape:'htmlall'}" target="_blank"><img class="theme-image" data-light-src="images/link-light.png" data-dark-src="images/link-dark.png" src="images/link-light.png" border="0" alt="Link" /></a>&nbsp;{/if}
                             {if $row.image_filename != '' && $opt.allow_images}<a href="{$opt.image_subdir}/{$row.image_filename}" title="{$row.description|escape:'htmlall'}" data-lightbox="image-1"><img class="theme-image" data-light-src="images/image-light.png" data-dark-src="images/image-dark.png" src="images/image-light.png" border="0" alt="Image" /></a>&nbsp;{/if}
 													{* </td> *}
@@ -324,7 +313,7 @@ Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
 													<td> <!-- status -->
 														<i>Bought by {$row.bfullname|escape:'htmlall'}.</i>
 													</td>
-													<td> <!-- actions -->
+													<td nowrap align="right"> <!-- actions -->
                             {if $row.url != ''}<a href="{$row.url|escape:'htmlall'}" target="_blank"><img class="theme-image" data-light-src="images/link-light.png" data-dark-src="images/link-dark.png" src="images/link-light.png" border="0" alt="Link" /></a>&nbsp;{/if}
                             {if $row.image_filename != '' && $opt.allow_images}<a href="{$opt.image_subdir}/{$row.image_filename}" title="{$row.description|escape:'htmlall'}" data-lightbox="image-1"><img class="theme-image" data-light-src="images/image-light.png" data-dark-src="images/image-dark.png" src="images/image-light.png" border="0" alt="Image" /></a>&nbsp;{/if}
 													{* </td> *}

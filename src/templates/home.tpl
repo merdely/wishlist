@@ -100,18 +100,11 @@ Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
           <div class="card mb-3">
             <h4 class="card-header">Upcoming events (within {$opt.event_threshold} days)</h4>
             <div class="card-body">
-              <div style="text-align: center">
-                {$daythreshold=7}
+              <div class="text-center">
                 {foreach from=$events item=row}
-                  {if $row.daysleft <= $daythreshold}<span style="text-decoration: fw-bold underline">{/if}
-                  {$row.eventname|escape:'htmlall'}
-                  ({$row.date} - 
-                    {if $row.daysleft == 0}
-                      Today){if $row.daysleft <= $daythreshold}</span>{/if}
-                    {else}
-                      in {$row.daysleft} days){if $row.daysleft <= $daythreshold}</span>{/if}
-                    {/if}
-                  {if !$row@last} | {/if}
+                  <span class="text-nowrap{if $row.daysleft <= $opt.event_urgent_days} fw-bold text-decoration-underline{/if}">
+                    {if $row.fullname != ''}{$row.fullname|escape:'htmlall'}: {/if}{$row.eventname|escape:'htmlall'}
+                    ({$row.date} - {if $row.daysleft == 0}today{elseif $row.daysleft == 1}tomorrow{else}in {$row.daysleft} days{/if})</span>{if !$row@last} | {/if}
                 {/foreach}
               </div> <!-- center -->
             </div> <!-- card body -->
@@ -119,23 +112,13 @@ Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
         </div> <!-- col -->
       {/if}
       <div class="col mb-3">
-        <div class="card mb-3">
-          <h4 class="card-header">Shop for Someone Else</h4>
-          <div class="card-body">
-            <div style="text-align: center">
-              {foreach from=$shoppees item=row}
-                {if $row.userid != $shopfor}<a href="shop.php?shopfor={$row.userid}">{else}<b>{/if}
-                  <span style="white-space: nowrap">{$row.fullname|escape:'htmlall'}</span>{if
-                $row.userid != $shopfor}</a>{else}</b>{/if}{if !$row@last} | {/if}
-              {/foreach}
-            </div> <!-- center -->
-          </div> <!-- card body -->
-        </div> <!-- card -->
+        {include file='shoppees_bar.tpl'}
+      </div> <!-- col -->
       </div> <!-- row -->
 			<div class="row row-cols-1 row-cols-md-1 g4">
         <div class="col mb-3">
           <div class="card mb-3">
-            <h1 class="card-header">My Wishlist</div>
+            <h1 class="card-header">My Wishlist</h1>
             <div class="card-body">
               <div class="table-responsive">
                 <table class="table table-bordered table-striped">
@@ -301,7 +284,6 @@ Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
                           <a href="#" data-bs-toggle="modal" data-bs-target="#editmodal_{$row.itemid}">
                             <span title="{$row.description|escape:'htmlall'}{if isset($row.created)} (Added: {$row.created|date_format:"%F"}){/if}">{$row.name|truncate:50|escape:'htmlall'}</span>
                           </a>
-                          <span title="{$row.description|escape:'htmlall'}">
                           {if $row.public == 1} &nbsp; <img alt="Gift is Public" class="theme-image" data-light-src="images/globe-light.png" data-dark-src="images/globe-dark.png" src="images/globe-light.png" border="0" title="Gift is Public">{/if}
                         </td>
                         <td nowrap class="text-center">{$row.rankid}</td>

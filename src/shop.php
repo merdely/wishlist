@@ -19,6 +19,7 @@ $smarty = new MySmarty();
 $opt = $smarty->opt();
 
 $public_view = 0;
+$userid = 0; // nobody is logged in on a public list
 if (isset($_GET["list"])) {
 	$list = filter_var(strtolower(trim($_GET["list"])), FILTER_SANITIZE_EMAIL);;
 	$list = htmlspecialchars($list, ENT_QUOTES, 'UTF-8');
@@ -163,98 +164,19 @@ if (!empty($_GET["action"])) {
 	}
 }
 
-if (!$opt["auto_connect_family_members"]) {
-	if ($public_view == 0) {
-		$stmt = $smarty->dbh()->prepare("SELECT * FROM {$opt["table_prefix"]}shoppers WHERE shopper = ? AND mayshopfor = ? AND pending = 0");
-		$stmt->bindParam(1, $userid, PDO::PARAM_INT);
-		$stmt->bindParam(2, $shopfor, PDO::PARAM_INT);
-		$stmt->execute();
-		if (!($stmt->fetch())) {
-			echo "Nice try! (You can't shop for someone who hasn't approved it.)";
-			exit;
-		}
-    }
-
-	if ($public_view == 0) {
-        # When family members are not automatic shoppers
-        $stmt = $smarty->dbh()->prepare("SELECT u.userid, u.fullname, u.comment, u.list_stamp, ISNULL(sub.subscriber) AS is_unsubscribed, COUNT(i.itemid) AS itemcount " .
-                    "FROM {$opt["table_prefix"]}shoppers s " .
-                    "INNER JOIN {$opt["table_prefix"]}users u ON u.userid = s.mayshopfor " .
-                    "LEFT OUTER JOIN {$opt["table_prefix"]}items i ON u.userid = i.userid " .
-                    "LEFT OUTER JOIN {$opt["table_prefix"]}subscriptions sub ON sub.publisher = u.userid AND sub.subscriber = ? " .
-                    "WHERE s.shopper = ? " .
-                        "AND pending = 0 " .
-                    "GROUP BY u.userid, u.fullname, u.list_stamp " .
-                    "ORDER BY u.fullname");
-        $stmt->bindParam(1, $userid, PDO::PARAM_INT);
-        $stmt->bindParam(2, $userid, PDO::PARAM_INT);
-        $stmt->execute();
-        $shoppees = array();
-        while ($row = $stmt->fetch()) {
-            if ($row['list_stamp'] == 0) {
-                $row['list_stamp'] = '-';
-            }
-            else {
-                $listStampDate = new DateTime($row['list_stamp']);
-                $row['list_stamp'] = $listStampDate->format($opt["date_format"]);
-            }
-            $shoppees[] = $row;
-        }
-        $stmt = $smarty->dbh()->prepare("SELECT DISTINCT u.userid, u.fullname, s.pending " .
-                    "FROM {$opt["table_prefix"]}memberships mymem " .
-                    "INNER JOIN {$opt["table_prefix"]}memberships others " .
-                        "ON others.familyid = mymem.familyid AND others.userid <> ? " .
-                    "INNER JOIN {$opt["table_prefix"]}users u " .
-                        "ON u.userid = others.userid " .
-                    "LEFT OUTER JOIN {$opt["table_prefix"]}shoppers s " .
-                        "ON s.mayshopfor = others.userid AND s.shopper = ? " .
-                    "WHERE mymem.userid = ? " .
-                        "AND (s.pending IS NULL OR s.pending = 1) " .
-                        "AND u.approved = 1 " .
-                    "ORDER BY u.fullname");
-        $stmt->bindParam(1, $userid, PDO::PARAM_INT);
-        $stmt->bindParam(2, $userid, PDO::PARAM_INT);
-        $stmt->bindParam(3, $userid, PDO::PARAM_INT);
-        $stmt->execute();
-        $prospects = array();
-        while ($row = $stmt->fetch()) {
-            $prospects[] = $row;
-        }
-    }
-} else {
-	if ($public_view == 0) {
-        # When family members are automatically connected as shoppers
-        $stmt = $smarty->dbh()->prepare("SELECT u.userid, u.fullname, u.comment, u.list_stamp, ISNULL(sub.subscriber) AS is_unsubscribed, COUNT(i.itemid) AS itemcount " .
-                    "FROM {$opt["table_prefix"]}users u " .
-                    "JOIN {$opt["table_prefix"]}memberships m ON u.userid = m.userid " .
-                    "LEFT JOIN {$opt["table_prefix"]}items i ON u.userid = i.userid " .
-                    "LEFT JOIN {$opt["table_prefix"]}subscriptions sub ON sub.publisher = u.userid AND sub.subscriber = ? " .
-                    "WHERE m.familyid IN ( " .
-                        "SELECT familyid " .
-                        "FROM {$opt["table_prefix"]}memberships " .
-                        "WHERE userid = ? " .
-                    ") " .
-                    "AND u.userid != ? " .
-                    "GROUP BY u.userid, u.fullname " .
-                    "ORDER BY u.fullname ");
-        $stmt->bindParam(1, $userid, PDO::PARAM_INT);
-        $stmt->bindParam(2, $userid, PDO::PARAM_INT);
-        $stmt->bindParam(3, $userid, PDO::PARAM_INT);
-        $stmt->execute();
-        $shoppees = array();
-        while ($row = $stmt->fetch()) {
-            if ($row['list_stamp'] == 0) {
-                $row['list_stamp'] = '-';
-            }
-            else {
-                $listStampDate = new DateTime($row['list_stamp']);
-                $row['list_stamp'] = $listStampDate->format($opt["date_format"]);
-            }
-            $shoppees[] = $row;
-        }
-        $prospects = array();
-    }
+if (!$opt["auto_connect_family_members"] && $public_view == 0) {
+	$stmt = $smarty->dbh()->prepare("SELECT * FROM {$opt["table_prefix"]}shoppers WHERE shopper = ? AND mayshopfor = ? AND pending = 0");
+	$stmt->bindParam(1, $userid, PDO::PARAM_INT);
+	$stmt->bindParam(2, $shopfor, PDO::PARAM_INT);
+	$stmt->execute();
+	if (!($stmt->fetch())) {
+		echo "Nice try! (You can't shop for someone who hasn't approved it.)";
+		exit;
+	}
 }
+
+/* the "Shop for Someone Else" bar; not shown on a public list. */
+$shoppees = ($public_view == 0) ? getShoppees($userid, $smarty->dbh(), $opt) : array();
 
 if (!empty($_GET["sortdir"])) {
 	$sortdir = strtoupper(trim($_GET["sortdir"])) == "DESC" ? "DESC" : "ASC";
@@ -303,7 +225,7 @@ else {
 	for those items with a quantity of 1.  if the item's quantity > 1 we'll query alloc when we
 	get to that record.  the theory is that most items will have quantity = 1 so we'll make the least
 	number of trips. */
-$sql = "SELECT i.itemid, name, description, price, price as pricenum, source, i.category as catid, c.category, url, r.title as rank, i.ranking as rankid, image_filename, public, " .
+$sql = "SELECT i.itemid, name, description, price, price as pricenum, source, i.category as catid, c.category, url, r.title AS `rank`, i.ranking as rankid, image_filename, public, " .
 		"ub.fullname AS bfullname, ub.userid AS boughtid, " .
 		"ur.fullname AS rfullname, ur.userid AS reservedid, " .
 		"rendered, i.comment, i.quantity, created " .
@@ -402,7 +324,6 @@ $smarty->assign('ucomment', $ucomment);
 $smarty->assign('shopfor', $shopfor);
 $smarty->assign('shoprows', $shoprows);
 $smarty->assign('shoppees', $shoppees);
-$smarty->assign('prospects', $prospects);
 $smarty->assign('userid', $userid);
 $smarty->assign('public_view', $public_view);
 if (isset($_GET["message"])) {
