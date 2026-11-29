@@ -92,6 +92,7 @@ Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
           </div> <!-- center -->
         </div> <!-- card body -->
       </div> <!-- card -->
+		{/if}
 			<div class="card mb-3">
 				<h1 class="card-header">Wishlist for {$ufullname|escape:'htmlall'}</h1>
 				<div class="card-body">
