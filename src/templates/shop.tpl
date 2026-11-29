@@ -54,31 +54,32 @@ Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
 						<ul>
 							<li>Just because an gift has a web link, it doesn't mean you have to buy it there (unless the comment says so)</li>
               <li>Sort list: Click a column heading (Name, Ranking, ...)</li>
-              <li>Clicking <img src="images/credit-card-3-light.png" /> does not actually buy the item. Go to the link <img src="images/link-light.png" /> to actually purchase
+              <li>Clicking <img src="images/credit-card-3-light.png" alt="Buy" /> does not actually buy the gift. Go to the link <img src="images/link-light.png" alt="Link" /> to actually purchase</li>
               <li>Click gift Name to view more information about gift</li>
               <li>Gift purchasing process:
                 <ol>
                   <li>View gift in someone's wishlist</li>
-                  <li>Click link <img src="images/link-light.png" /></li>
-                  <li>Buy it now <img src="images/credit-card-3-light.png" /> <b>OR</b> Plan to buy later and reserve the gift <img src="images/locked-light.png" /></li>
+                  <li>Click link <img src="images/link-light.png" alt="Link" /></li>
+                  <li>Buy it now <img src="images/credit-card-3-light.png" alt="Buy" /> <b>OR</b> Plan to buy later and reserve the gift <img src="images/locked-light.png" alt="Reserve" /></li>
                 </ol>
               </li>
 						</ul>
             <hr />
             <div style="text-align: center">
-              <span style="white-space: nowrap"><img src="images/link-light.png" />: View link for gift</span> | 
-              <span style="white-space: nowrap"><img src="images/image-light.png" />: View image for gift</span> | 
-              <span style="white-space: nowrap"><img src="images/locked-light.png" />: Reserve gift to buy later</span> | 
-              <span style="white-space: nowrap"><img src="images/unlocked-light.png" />: Un-reserve gift</span> | 
-              <span style="white-space: nowrap"><img src="images/credit-card-3-light.png" />: Mark gift as purchased by you</span> | 
-              <span style="white-space: nowrap"><img src="images/return-light.png" />: Mark gift as not purchased</span> | 
+              <span style="white-space: nowrap"><img src="images/link-light.png" alt="Link" />: View link for gift</span> | 
+              <span style="white-space: nowrap"><img src="images/image-light.png" alt="Image" />: View image for gift</span> | 
+              <span style="white-space: nowrap"><img src="images/locked-light.png" alt="Reserve" />: Reserve gift to buy later</span> | 
+              <span style="white-space: nowrap"><img src="images/unlocked-light.png" alt="Unreserve" />: Un-reserve gift</span> | 
+              <span style="white-space: nowrap"><img src="images/credit-card-3-light.png" alt="Buy" />: Mark gift as purchased by you</span> | 
+              <span style="white-space: nowrap"><img src="images/return-light.png" alt="Return" />: Mark gift as not purchased</span>
               {if !$public_view}
-                <span style="white-space: nowrap"><img src="images/split-2-light.png" />: Add gift to your wishlist</span>
+                | <span style="white-space: nowrap"><img src="images/split-2-light.png" alt="Add to my list" />: Add gift to your wishlist</span>
               {/if}
             </div>
 					</div> <!-- card body -->
 				</div> <!-- card -->
 		{/if}
+    {if !$public_view}
       <div class="card mb-3">
         <h4 class="card-header">Shop for Someone Else</h4>
         <div class="card-body">

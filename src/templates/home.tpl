@@ -78,40 +78,34 @@ Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
             </ul>
             <hr/>
             <div style="text-align: center">
-              <span style="white-space: nowrap"><img src="images/link-light.png" />: View link for gift</span> | 
-              <span style="white-space: nowrap"><img src="images/image-light.png" />: View image of gift</span> | 
-              <span style="white-space: nowrap"><img src="images/return-light.png" />: Mark gift as received</span> | 
-              <span style="white-space: nowrap"><img src="images/pencil-light.png" />: Edit gift</span> | 
-              <span style="white-space: nowrap"><img src="images/archive-fill-light.png" />: Archive gift</span> | 
-              <span style="white-space: nowrap"><img src="images/bin-light.png" />: Delete gift</span></li>
+              <span style="white-space: nowrap"><img src="images/link-light.png" alt="Link" />: View link for gift</span> | 
+              <span style="white-space: nowrap"><img src="images/image-light.png" alt"Image" />: View image of gift</span> | 
+              <span style="white-space: nowrap"><img src="images/return-light.png" alt"Received" />: Mark gift as received</span> | 
+              <span style="white-space: nowrap"><img src="images/pencil-light.png" alt="Edit" />: Edit gift</span> | 
+              <span style="white-space: nowrap"><img src="images/archive-fill-light.png" alt="Archive" />: Archive gift</span> | 
+              <span style="white-space: nowrap"><img src="images/bin-light.png" alt="Delete" />: Delete gift</span>
             </div>
             <div style="text-align: center">
-              <span style="white-space: nowrap"><img src="images/podcast-light.png" />: Subscribe to person's updates</span></li> | 
-              <span style="white-space: nowrap"><img src="images/delete-light.png" />: Unsubscribe from person's updates</span></li>
+              <span style="white-space: nowrap"><img src="images/podcast-light.png" alt="Subscribe" />: Subscribe to person's updates</span> | 
+              <span style="white-space: nowrap"><img src="images/delete-light.png" alt="Unsubscribe" />: Unsubscribe from person's updates</span>
             </div>
 					</div> <!-- card body -->
 				</div> <!-- card -->
 			{/if}
-      {$showupcoming=0}
-      {foreach from=$events item=row}
-        {if $row.daysleft <= $opt.event_threshold}
-        {$showupcoming=1}
-        {/if}
-      {/foreach}
-      {if $showupcoming == 1}
+      {if $events}
       <div class="card mb-3">
         <h4 class="card-header">Upcoming events (within {$opt.event_threshold} days)</h4>
         <div class="card-body">
           <div style="text-align: center">
+            {$daythreshold=7}
             {foreach from=$events item=row}
-              {$daythreshold=7}
-              {if $row.daysleft <= $daythreshold}<b><span style="text-decoration: underline">{/if}
+              {if $row.daysleft <= $daythreshold}<span style="text-decoration: fw-bold underline">{/if}
               {$row.eventname|escape:'htmlall'}
               ({$row.date} - 
                 {if $row.daysleft == 0}
-                  Today){if $row.daysleft <= $daythreshold}</span></b>{/if}
+                  Today){if $row.daysleft <= $daythreshold}</span>{/if}
                 {else}
-                  in {$row.daysleft} days){if $row.daysleft <= $daythreshold}</span></b>{/if}
+                  in {$row.daysleft} days){if $row.daysleft <= $daythreshold}</span>{/if}
                 {/if}
               {if !$row@last} | {/if}
             {/foreach}
