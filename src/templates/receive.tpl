@@ -35,7 +35,7 @@ Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
 				<div class="col mb-3">
 					<div class="card h-100">
 						<form name="receiverform" id="receiverform" method="get" action="receive.php" class="well form-horizontal">
-							<div class="card-header"><h1>Mark Item Received</h1></div>
+							<h1 class="card-header">Mark Item Received</h1>
 							<div class="card-body">
 								<input type="hidden" name="action" value="receive">
 								<input type="hidden" name="itemid" value="{$itemid}">

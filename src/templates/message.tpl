@@ -32,7 +32,7 @@ Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
 				<div class="col mb-3">
 					<div class="card h-100">
 						<form name="message" method="get" action="message.php" class="well form-horizontal">
-							<div class="card-header"><h1>Send a Message</h1></div>
+							<h1 class="card-header">Send a Message</h1>
 							<div class="card-body">
 								<input type="hidden" name="action" value="send">
 								<div class="row row-cols-2 g-3 mb-2 align-items-center">

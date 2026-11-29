@@ -47,7 +47,7 @@ Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
 					</div>
 					<div class="card mt-3">
 						<form name="forgotform" id="forgotform" method="post" action="forgot.php" class="well form-horizontal">
-							<div class="card-header"><h1>Reset Your Password</h1></div>
+							<h1 class="card-header">Reset Your Password</h1>
 							<div class="card-body">
 								<input type="hidden" name="action" value="forgot">
 								<div class="row row-cols-2 g-3 align-items-center">

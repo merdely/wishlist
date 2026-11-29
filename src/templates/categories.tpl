@@ -51,7 +51,7 @@ Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
 				</div>
 			{/if}
 			<div class="card mb-3">
-				<div class="card-header"><h1>Categories</h1></div>
+				<h1 class="card-header">Categories</h1>
 				<div class="card-body">
 					<div class="table-responsive">
 						<table class="table table-bordered table-striped">
