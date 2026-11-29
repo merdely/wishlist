@@ -69,9 +69,6 @@ Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
 								window.open(appURL);
 								})();
 								">🎁 Add to Wishlist</a></p>
-<!--
-								<p>For Chrome on Android, right click the button above and choose "Copy link address". Then click the "3 dots" menu at the top/right and click the star icon. At the bottom of the screen will be a pop-up to edit the new bookmark. If you miss it, go to the "3 dots" menu and choose Bookmarks and look in "Mobile bookmarks". Replace the text of "URL" with the copied text from the button above. Change the name to "wl". Open a store link in your browser, click on the address area and replace the url with "wl".</p>
--->
 						</div> <!-- card body -->
 					</div> <!-- card -->
 				</div> <!-- col -->
