@@ -88,6 +88,7 @@ Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
                 <span style="white-space: nowrap"><img src="images/bin-light.png" alt="Delete" />: Delete gift</span>
               </div>
               <div style="text-align: center">
+                <span style="white-space: nowrap"><img src="images/globe-light.png" alt="Is Public" />: Gift is Public</span> | 
                 <span style="white-space: nowrap"><img src="images/podcast-light.png" alt="Subscribe" />: Subscribe to person's updates</span> | 
                 <span style="white-space: nowrap"><img src="images/delete-light.png" alt="Unsubscribe" />: Unsubscribe from person's updates</span>
               </div>
