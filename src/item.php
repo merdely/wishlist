@@ -43,6 +43,7 @@ $image_filename = "";
 $image_base_filename = "";
 $haserror = false;
 $error_message = "";
+$limits = ['url' => 2048, 'name' => 255, 'image_url' => 2048];
 
 // for security, let's make sure that if an itemid was passed in, it belongs
 // to $userid.  all operations on this page should only be performed by
@@ -303,7 +304,13 @@ if (!empty($_REQUEST["action"])) {
 		$image_filename = "";
 	}
 	else if ($action == "insert") {
+        if (mb_strlen($url) > $limits['url'] || mb_strlen($imageUrl) > $limits['image_url']) {
+            $haserror = true
+            $error_message = trim("$error_message Link is too long to save.");
+            $url_error = true;
+        }
 		if (!$haserror) {
+            $name = mb_substr($name, 0, $limits['name']);
 			$stmt = $smarty->dbh()->prepare("INSERT INTO {$opt["table_prefix"]}items(userid,name,description,price,source,category,url,ranking,comment,public,quantity,created,image_filename) " .
 				"VALUES(?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)");
 			$stmt->bindParam(1, $userid, PDO::PARAM_INT);
@@ -317,7 +324,8 @@ if (!empty($_REQUEST["action"])) {
 			$stmt->bindParam(9, $comment, PDO::PARAM_STR);
 			$stmt->bindParam(10, $public, PDO::PARAM_BOOL);
 			$stmt->bindParam(11, $quantity, PDO::PARAM_INT);
-			$stmt->bindParam(12, date('Y-m-d H:i:s'));
+			$date_param = date('Y-m-d H:i:s');
+			$stmt->bindParam(12, $date_param);
 			if (!isset($image_base_filename) || $image_base_filename == "") {
 				$image_base_filename = NULL;
 			}
