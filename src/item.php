@@ -305,7 +305,7 @@ if (!empty($_REQUEST["action"])) {
 	}
 	else if ($action == "insert") {
         if (mb_strlen($url) > $limits['url'] || mb_strlen($imageUrl) > $limits['image_url']) {
-            $haserror = true
+            $haserror = true;
             $error_message = trim("$error_message Link is too long to save.");
             $url_error = true;
         }
