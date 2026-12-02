@@ -41,33 +41,32 @@ Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
 						<div class="card-header">Bookmarklet</div>
 						<div class="card-body">
 							<p>Drag the following bookmarklet to your browser's bookmark toolbar: <br />
-							<a class="card-link btn btn-primary" href="javascript: (function () {
-								var wishURL = window.location;
-								var wishTitle = document.title;
-								var appURL = '{$myurl}/item.php';
-								appURL += '?action=insert&url=' + encodeURIComponent(wishURL);
-								appURL += '&name=' + encodeURIComponent(wishTitle);
-								if (window.location.href.includes('www.amazon.com')) {
-									if (document.getElementById('landingImage')) {
-										var imageSrc = document.getElementById('landingImage').src;
-										appURL += '&image_url=' + encodeURIComponent(imageSrc);
-									}
-									var container = document.querySelector('#corePriceDisplay_desktop_feature_div');
-									if (container) {
-										if (container.querySelector('.a-price-symbol')) {
-											var pricesymbol = container.querySelector('.a-price-symbol').textContent;
-											appURL += '&pricesymbol=' + encodeURIComponent(pricesymbol);
-										}
-										if (container.querySelector('.a-price-whole') && container.querySelector('.a-price-fraction')) {
-											var price = container.querySelector('.a-price-whole').textContent + container.querySelector('.a-price-fraction').textContent;
-											appURL += '&price=' + encodeURIComponent(price);
-										}
-									}
-								}
-								appURL += '&bookmarklet=1';
-								appURL += '&wishlist=1';
-								window.open(appURL);
-								})();
+							<a class="card-link btn btn-primary" href="
+                javascript:(function(){
+                  var u = 'https://wishlist.erdelynet.com/item.php?action=insert&url=';
+                  u += encodeURIComponent(location.href) + '&name=';
+                  u += encodeURIComponent(document.title);
+                  if (location.hostname.includes('amazon.com')) {
+                    var img=document.getElementById('landingImage');
+                    if (img) {
+                      u += '&image_url=' + encodeURIComponent(img.src);
+                    }
+                    var c = document.querySelector('#corePriceDisplay_desktop_feature_div');
+                    if (c) {
+                      var s = c.querySelector('.a-price-symbol');
+                      var w = c.querySelector('.a-price-whole');
+                      var f = c.querySelector('.a-price-fraction');
+                      if (s) {
+                        u += '&pricesymbol=' + encodeURIComponent(s.textContent);
+                      }
+                      if (w && f) {
+                        u += '&price=' + encodeURIComponent(w.textContent + f.textContent);
+                      }
+                    }
+                  }
+                  u += '&bookmarklet=1&wishlist=1';
+                  window.open(u);
+                })();
 								">🎁 Add to Wishlist</a></p>
 						</div> <!-- card body -->
 					</div> <!-- card -->
